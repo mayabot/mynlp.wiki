@@ -17,9 +17,18 @@
 
    官方提供的中文wiki模型大小为2.8G，需要jvm至少4G才能运行，需要加载时间也很长。通过mmap方式，只需少量内存，在3秒左右即可加载完毕模型文件。
 
-## 使用方法
+## 使用实例
 
 ### 模型训练
+```java
+File file = new File("data/fasttext/ag.train");
+
+FastText fastText = FastText.train(file, ModelName.sup);
+
+fastText.saveModel("data/fasttext/agnews.model");
+```
+ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg和cow是两种词向量训练方法，具体内容参考word2vec只对sg和cow的介绍。
+
 
 
 
