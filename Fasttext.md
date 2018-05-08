@@ -2,7 +2,10 @@
 
  Fasttext是facebookresearch的一个text representation and classification算法实现。[原版C++实现(github项目)](https://github.com/facebookresearch/fastText/)
 
- 在mynlp中提供一个fasttext java版本的实现。
+## mynlp-fasttext
+
+ 在mynlp中提供一个fasttext java版本的实现，代码通过kotlin实现。有如下特征:
+
  * 100% 纯java实现
  * 兼容原版模型文件
 
