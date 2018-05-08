@@ -19,7 +19,17 @@
 
 ## 使用实例
 
-### 模型训练
+### 1.分类模型训练
+```java
+File file = new File("data/fasttext/ag.train");
+
+FastText fastText = FastText.train(file, ModelName.sup);
+
+fastText.saveModel("data/fasttext/agnews.model");
+```
+ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg和cow是两种词向量训练方法，具体内容参考word2vec只对sg和cow的介绍。
+
+### 1.分类模型训练
 ```java
 File file = new File("data/fasttext/ag.train");
 
@@ -31,6 +41,32 @@ ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg�
 
 
 
+### 2.加载原版模型，另存为java模型格式
+```java
+FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
+fastText.saveModel("data/fasttext/wiki.model");
+```
+### 3.分类预测
+```java
+//predict传入一个分词后的结果
+FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
+List<FloatStringPair> predict = fastText.predict(Arrays.asList("fastText在预测标签时使用了非线性激活函数".split(" ")), 5);
+```
+
+### 3.Nearest Neighbor 近邻查询
+```java
+FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
+
+List<FloatStringPair> predict = fastText.nearestNeighbor("中国",5);
+```
+
+### 4.Analogies 类比
+给定三个词语A、B、C，返回与(A - B + C)语义距离最近的词语及其相似度列表。
+```java
+FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
+
+List<FloatStringPair> predict = fastText.analogies("国王","皇后","男",5);
+```
 
 ## 资源
 ### 官方预训练模型
@@ -88,15 +124,6 @@ Please cite [1](#enriching-word-vectors-with-subword-information) if using this 
 ```
 
 (\* These authors contributed equally.)
-
-
-## Join the fastText community
-
-* Facebook page: https://www.facebook.com/groups/1174547215919768
-* Google group: https://groups.google.com/forum/#!forum/fasttext-library
-* Contact: [egrave@fb.com](mailto:egrave@fb.com), [bojanowski@fb.com](mailto:bojanowski@fb.com), [ajoulin@fb.com](mailto:ajoulin@fb.com), [tmikolov@fb.com](mailto:tmikolov@fb.com)
-
-See the CONTRIBUTING file for information about how to help out.
 
 ## License
 
