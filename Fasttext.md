@@ -1,10 +1,10 @@
 ## Fasttext
 
- Fasttext是facebookresearch的一个text representation and classification算法实现。[原版C++实现(github项目)](https://github.com/facebookresearch/fastText/)
+ [Fasttext](https://github.com/facebookresearch/fastText/)是facebookresearch的一个text representation and classification C++程序库。
 
 ## mynlp-fasttext
 
- 在mynlp中提供一个fasttext java版本的实现，代码通过kotlin实现。有如下特征:
+ 在mynlp中提供一个fasttext java版本的实现，使用kotlin编写。有如下特征:
 
  * 100% 纯java实现
  * 兼容原版模型文件
@@ -17,15 +17,110 @@
 
    官方提供的中文wiki模型大小为2.8G，需要jvm至少4G才能运行，需要加载时间也很长。通过mmap方式，只需少量内存，在3秒左右即可加载完毕模型文件。
 
-## 使用实例
+## Building and Intalling
 
-### 1.分类模型训练
+目前还没有发布到maven仓库，需要先在本地构建
+```
+wget https://github.com/mayabot/mynlp/archive/master.zip
+unzip mynlp-master.zip
+cd mynlp-master/mynlp-fasttext/
+../gradlew publishToMavenLocal
+```
+
+### Maven
+```
+<dependency>
+  <!-- mynlp-fasttest @ https://mynlp.info/ -->
+  <groupId>com.mayabot</groupId>
+  <artifactId>mynlp-fasttext</artifactId>
+  <version>1.0.1</version>
+</dependency>
+```
+
+### Gradle
+```
+compile 'com.mayabot:mynlp-fasttext:1.0.1'
+```
+
+## Api
 ```java
-File file = new File("data/fasttext/ag.train");
+ /**
+ * 训练一个模型
+ * @param File trainFile
+ * @param model_name
+ *  sg skipgram 词向量之skipgram算法
+ *  cow cbow 词向量之cbow算法
+ *  sup supervised 文本分类
+ * @param args 训练参数 
+ **/
+ FastText FastText.train(File trainFile, ModelName model_name, TrainArgs args)
+
+ /**
+ * 在sup模型上，预测分类label
+ */
+ List<FloatStringPair> predict(Iterable<String> tokens, k: Int)
+
+ /**
+ * 近邻搜索(相似词搜索)
+ * @param word 
+ * @param k k个最相似的词
+ */
+ List<FloatStringPair> nearestNeighbor(String word, k: Int)
+
+/**
+ * 类比搜索
+ * Query triplet (A - B + C)?
+ */
+ List<FloatStringPair> analogies(String A,String B,String C, k: Int)
+
+ /**
+ * 查询指定词的向量
+ */
+ Vector getWordVector(String word)
+
+ /**
+ * 获得短语的向量表示
+ */
+ Vector getSentenceVector(Iterable<String> tokens)
+
+ /**
+ * 保存词向量为文本格式
+ */
+ saveVectors(String fileName)
+
+ /**
+ * 保存模型为二进制格式
+ */
+ saveModel(String file)
+
+ /**
+ * 加载有saveModel方法保存的模型
+ * @param file 
+ * @param mmap 是否采用mmap加载模型文件，可以在有限内存下，快速加载大模型文件
+ */
+ Fasttext.loadModel(String file,boolean mmap)
+
+
+ /**
+ * 加载facebook官方C程序保存的文件模型，支持bin和ftz模型
+ */
+ Fasttext.loadFasttextBinModel(String binFile)
+```
+
+## Example use cases
+
+### 1.文本分类模型训练
+```java
+File file = new File("data/fasttext/train.txt");
 
 FastText fastText = FastText.train(file, ModelName.sup);
 
+//保存模型
 fastText.saveModel("data/fasttext/agnews.model");
+```
+train.txt是一个UTF-8编码的文本文件，每一行包含一个文本句子和一个或多个label。默认情况label是一个前缀为__label__单词。每一行的文本必须是预先分词的，词之间采用空格分隔。下面是一个示例
+```
+__label__1 , saints rally to beat 49ers , 30-27 ( ap ) , ap - the new orleans saints survived it all hurricane ivan , the loss of deuce mcallister , and the san francisco 49ers .
 ```
 ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg和cow是两种词向量训练方法，具体内容参考word2vec只对sg和cow的介绍。
 
