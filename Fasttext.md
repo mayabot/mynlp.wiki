@@ -44,16 +44,6 @@ compile 'com.mayabot:mynlp-fasttext:1.0.1'
 
 ## Api
 ```java
- /**
- * 训练一个模型
- * @param File trainFile
- * @param model_name
- *  sg skipgram 词向量之skipgram算法
- *  cow cbow 词向量之cbow算法
- *  sup supervised 文本分类
- * @param args 训练参数 
- **/
- FastText FastText.train(File trainFile, ModelName model_name, TrainArgs args)
 
  /**
  * 在sup模型上，预测分类label
@@ -92,6 +82,18 @@ compile 'com.mayabot:mynlp-fasttext:1.0.1'
  * 保存模型为二进制格式
  */
  saveModel(String file)
+
+
+ /**
+ * 训练一个模型
+ * @param File trainFile
+ * @param model_name
+ *  sg skipgram 词向量之skipgram算法
+ *  cow cbow 词向量之cbow算法
+ *  sup supervised 文本分类
+ * @param args 训练参数 
+ **/
+ FastText FastText.train(File trainFile, ModelName model_name, TrainArgs args)
 
  /**
  * 加载有saveModel方法保存的模型
