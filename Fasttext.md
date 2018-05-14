@@ -162,7 +162,7 @@ FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
 List<FloatStringPair> predict = fastText.analogies("国王","皇后","男",5);
 ```
 
-##TrainArgs和相关参数
+## TrainArgs和相关参数
 java版本的参数和C++版本的保持一致，参考如下：
 ```
 The following arguments for the dictionary are optional:
