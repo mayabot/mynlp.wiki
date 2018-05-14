@@ -1,6 +1,6 @@
-## Fasttext
+## 介绍
 
- [Fasttext](https://github.com/facebookresearch/fastText/)是facebookresearch的一个text representation and classification C++程序库。
+ [Fasttext](https://github.com/facebookresearch/fastText/)是facebookresearch的一个text representation and classification C++程序库。这个库提供两个功能，文本分类和词嵌入学习。
 
 ## mynlp-fasttext
 
@@ -83,7 +83,6 @@ compile 'com.mayabot:mynlp-fasttext:1.0.1'
  */
  saveModel(String file)
 
-
  /**
  * 训练一个模型
  * @param File trainFile
@@ -111,58 +110,89 @@ compile 'com.mayabot:mynlp-fasttext:1.0.1'
 
 ## Example use cases
 
-### 1.文本分类模型训练
+### 1.词向量表示学习
 ```java
-File file = new File("data/fasttext/train.txt");
+File file = new File("data/fasttext/data.text");
+
+FastText fastText = FastText.train(file, ModelName.sg);
+
+fastText.saveModel("data/fasttext/model.bin");
+```
+data.txt是训练文件，采用utf-8编码存储。训练文本中词需要预先分词，采用空格分割。默认设置下，采用3-6的char ngram。
+除了sg算法，你还可以采用cow算法。如果需要更多的参数设置，请提供TrainArgs对象进行设置。
+
+### 2.分类模型训练
+```java
+File file = new File("data/fasttext/data.txt");
 
 FastText fastText = FastText.train(file, ModelName.sup);
 
-//保存模型
-fastText.saveModel("data/fasttext/agnews.model");
+fastText.saveModel("data/fasttext/model.bin");
 ```
-train.txt是一个UTF-8编码的文本文件，每一行包含一个文本句子和一个或多个label。默认情况label是一个前缀为__label__单词。每一行的文本必须是预先分词的，词之间采用空格分隔。下面是一个示例
-```
-__label__1 , saints rally to beat 49ers , 30-27 ( ap ) , ap - the new orleans saints survived it all hurricane ivan , the loss of deuce mcallister , and the san francisco 49ers .
-```
-ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg和cow是两种词向量训练方法，具体内容参考word2vec只对sg和cow的介绍。
+data.txt同样也是utf-8编码的文件，每一行一个example，同样需要预先分词。每一行中存在一个```__label__```为前缀的字符串，表示该example的分类目标，比如```__label__正面```，每个example可以存在多个label。你可以设置TrainArgs中label属性，指定自定义的前缀。
+获得模型后，可以通过predict方法进行分类结果预测。
 
-### 1.分类模型训练
+
+
+### 3.加载官方模型文件，另存为java模型格式
 ```java
-File file = new File("data/fasttext/ag.train");
-
-FastText fastText = FastText.train(file, ModelName.sup);
-
-fastText.saveModel("data/fasttext/agnews.model");
-```
-ModelName支持sup、sg 、cow。 sup是监督模型，用于文本分类，sg和cow是两种词向量训练方法，具体内容参考word2vec只对sg和cow的介绍。
-
-
-
-### 2.加载原版模型，另存为java模型格式
-```java
-FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
+FastText fastText = FastText.loadFasttextBinModel("data/fasttext/wiki.zh.bin");
 fastText.saveModel("data/fasttext/wiki.model");
 ```
-### 3.分类预测
+
+### 4.分类预测
 ```java
 //predict传入一个分词后的结果
 FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
 List<FloatStringPair> predict = fastText.predict(Arrays.asList("fastText在预测标签时使用了非线性激活函数".split(" ")), 5);
 ```
 
-### 3.Nearest Neighbor 近邻查询
+### 5.Nearest Neighbor 近邻查询
 ```java
 FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
 
 List<FloatStringPair> predict = fastText.nearestNeighbor("中国",5);
 ```
 
-### 4.Analogies 类比
+### 6.Analogies 类比
 给定三个词语A、B、C，返回与(A - B + C)语义距离最近的词语及其相似度列表。
 ```java
 FastText fastText = FastText.loadCModel("data/fasttext/wiki.zh.bin");
 
 List<FloatStringPair> predict = fastText.analogies("国王","皇后","男",5);
+```
+
+##TrainArgs和相关参数
+java版本的参数和C++版本的保持一致，参考如下：
+```
+The following arguments for the dictionary are optional:
+  -minCount           minimal number of word occurences [1]
+  -minCountLabel      minimal number of label occurences [0]
+  -wordNgrams         max length of word ngram [1]
+  -bucket             number of buckets [2000000]
+  -minn               min length of char ngram [0]
+  -maxn               max length of char ngram [0]
+  -t                  sampling threshold [0.0001]
+  -label              labels prefix [__label__]
+
+The following arguments for training are optional:
+  -lr                 learning rate [0.1]
+  -lrUpdateRate       change the rate of updates for the learning rate [100]
+  -dim                size of word vectors [100]
+  -ws                 size of the context window [5]
+  -epoch              number of epochs [5]
+  -neg                number of negatives sampled [5]
+  -loss               loss function {ns, hs, softmax} [softmax]
+  -thread             number of threads [12]
+  -pretrainedVectors  pretrained word vectors for supervised learning []
+  -saveOutput         whether output params should be saved [0]
+
+The following arguments for quantization are optional:
+  -cutoff             number of words and ngrams to retain [0]
+  -retrain            finetune embeddings if a cutoff is applied [0]
+  -qnorm              quantizing the norm separately [0]
+  -qout               quantizing the classifier [0]
+  -dsub               size of each sub-vector [2]
 ```
 
 ## 资源
