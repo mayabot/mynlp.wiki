@@ -1,1 +1,1 @@
-* [https://github.com/mayabot/fastText4j](fasttext)
+* [fastText4j](https://github.com/mayabot/fastText4j)
