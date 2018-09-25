@@ -18,7 +18,7 @@ Mynlp的Maven gourp ID是 `com.mayabot.mynlp` ,不同的功能被分拆在各个
 
 子项目 | 功能
 ------------ | -------------
-mynlp-core | 基础功能 Guice、logger、资源、基础数据结构和算法（DAT、TRIE、VITERBI、FST、CSRSparseMatrix、TransformMatrix等）
+mynlp-core | 基础功能 Guice、logger、资源、基础数据结构和算法
 mynlp-segment | 分词
 mynlp-classification | 文本分类
 mynlp-pinyin | 文字转拼音
