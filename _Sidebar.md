@@ -1,14 +1,14 @@
-  * [首页](Home.md)
+  * [首页](Home)
     * [为什么是面向Project](Home.md#为什么是面向PROJECT)
     * [项目结构](Home.md#项目结构)
-  * [快速教程](QuickTutorial.md)
+  * [快速教程](QuickTutorial)
   * 中文分词
     * 接口概述
         * Mynlp
         * MynlpTokenizer
         * MynlpAnalyzer
     * 基于Wordnet和wordpath的通用架构
-    * [开箱即用的TokenizerBuilder](Home.md)
+    * [开箱即用的TokenizerBuilder](Home)
       * [Core分词](Home.md)
       * [CRF分词](Home.md)
     * [基础组件](Home.md)
