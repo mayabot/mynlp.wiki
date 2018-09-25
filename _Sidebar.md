@@ -7,30 +7,8 @@
     * [拼音](QuickTutorial#拼音)
     * [简繁转换](QuickTutorial#简繁转换)
     * [文本摘要](QuickTutorial#文本摘要)
-  * 中文分词
-    * 接口概述
-        * Mynlp
-        * MynlpTokenizer
-        * MynlpAnalyzer
-    * 基于Wordnet和wordpath的通用架构
-    * [开箱即用的TokenizerBuilder](Home)
-      * [Core分词](Home)
-      * [CRF分词](Home)
-    * [基础组件](Home)
-        * CharNormalize
-        * WordnetInitializer
-        * WordPathProcessor
-        * OptimizeWordPathProcessor
-            * 人名
-            * 地名
-            * 组织机构
-        * WordTermCollector
-        * [MynlpAnalyzer](MynlpAnalyzer)
-            * [PunctuationFilter](MynlpAnalyzer#PunctuationFilter)
-            * [StopwordFilter](MynlpAnalyzer#StopwordFilter)
-    * 感知机
-    * 菜谱
-        * 如何。。。
+  * [中文分词](segment)
+    
   * 文本分类
     * 酒店评论情感分析实例
   * 词嵌入（Fasttext）
