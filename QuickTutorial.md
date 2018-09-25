@@ -97,15 +97,36 @@ Maven项目中添加依赖
       <version>2.0.0-BETA10</version>
     </dependency>
 ```
+如果你么有自定需求，那么只需如下调用：
+```java
+PinyinResult result = Pinyins.convert("招商银行推出朝朝盈理财产品");
+```
+
+PinyinResult是转换结果，你可以通过这对象，返回完整拼写列表、缩写列表、是否归一模糊拼音等结果。
+pinyin模块还支持配置扩展多音词词典文件、动态添加多音词等功能，详见后续文档。
 
 
 ## 简繁转换
+
+Maven项目中添加依赖
 ```
     <dependency>
       <groupId>com.mayabot.mynlp</groupId>
       <artifactId>mynlp-transform</artifactId>
       <version>2.0.0-BETA10</version>
     </dependency>
+```
+
+简体转繁体
+```java
+Simplified2Traditional s2t = TransformService.simplified2Traditional();
+s2t.transform("软件和体育的艺术");
+```
+
+繁体转简体
+```java
+Traditional2Simplified t2s = TransformService.traditional2Simplified();
+t2s.transform("軟件和體育的藝術");
 ```
 
 ## 文本摘要
@@ -116,4 +137,18 @@ Maven项目中添加依赖
       <version>2.0.0-BETA10</version>
     </dependency>
 ```
+文本摘要包含了两个简单TextRank的实现。
 
+关键字摘要
+```java
+KeywordSummary keywordSummary = new KeywordSummary();
+keywordSummary.keyword("text",10);
+```
+
+句子摘要
+```java
+SentenceSummary sentenceSummary = new SentenceSummary();
+List<String> result = sentenceSummary.summarySentences(document, 10);
+```
+
+KeywordSummary和SentenceSummary内置了默认的分词实现，你可以配置自定义的MynlpAnalyzer对象。
