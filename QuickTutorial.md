@@ -10,7 +10,7 @@
     </dependency>
 ```
 
-
+### MynlpTokenizer
 ```java
 MynlpTokenizer tokenizer = MynlpTokenizers.coreTokenizer();
 tokenizer.tokenToStringList("早上好");
@@ -19,6 +19,7 @@ tokenizer.tokenToStringList("早上好");
 `MynlpTokenizer`是多线程安全的，相同功能的`MynlpTokenizer`只需要一个实例即可。
 
 MynlpTokenizer接口的方法:
+
 方法 | 功能
 --------------- | -----------
 token(char[] text, Consumer<WordTerm> consumer) | 底层接口，向Consumer按顺序发送WordTerm对象
@@ -26,6 +27,7 @@ tokenToTermList(String text) | 返回List<WortTerm>
 tokenToStringList(String text) | 返回List<String>
 >WordTerm代表一个词对象，另外存储了词性、偏移量、子词等其他信息
 
+### MynlpAnalyzer
 MynlpTokenizer是一个面向短文本的处理器，在处理大文本是需要使用`MynlpAnalyzer`。
 `MynlpAnalyzer`是面向Reader的分词接口，同时提供过过滤器功能（停用词和标点符号）
 
@@ -39,6 +41,7 @@ MynlpAnalyzers.standard内置了停用词和标点过滤器，当然你也可以
 场景中，会详细介绍。
 
 MynlpAnalyzer接口两个核心方法:
+
 方法 | 功能
 --------------- | -----------
 Iterable<WordTerm> parse(Reader reader) | 返回Iterable<WordTerm>
