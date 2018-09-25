@@ -4,10 +4,9 @@
     
 ```java
 MynlpTokenizer tokenizer = MynlpTokenizers.coreTokenizer();
-mynlpTokenizer.tokenToStringList("早上好，");
+tokenizer.tokenToStringList("早上好");
 ```
 
-![xx](images/wordpath.png)
     
 ## 文本分类
 
