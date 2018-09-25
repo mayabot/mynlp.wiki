@@ -2,13 +2,13 @@
 
 ## 分词
 在Maven项目中添加依赖
-    ```
-        <dependency>
-          <groupId>com.mayabot.mynlp</groupId>
-          <artifactId>mynlp-segment</artifactId>
-          <version>2.0.0-BETA10</version>
-        </dependency>
-    ```
+```
+    <dependency>
+      <groupId>com.mayabot.mynlp</groupId>
+      <artifactId>mynlp-segment</artifactId>
+      <version>2.0.0-BETA10</version>
+    </dependency>
+```
 
 ### MynlpTokenizer
 
@@ -53,17 +53,67 @@ Stream<WordTerm> stream(Reader reader) | 返回JDK8的Stream<WordTerm>接口实�
 如何构造MynlpTokenizer各种扩展实现，在后面的文档中会详细介绍。
 
 ## 文本分类
-在Maven项目中添加依赖
-    ```
-        <dependency>
-          <groupId>com.mayabot.mynlp</groupId>
-          <artifactId>mynlp-segment</artifactId>
-          <version>2.0.0-BETA10</version>
-        </dependency>
-    ```
-    
+Maven项目中添加依赖
+```
+    <dependency>
+      <groupId>com.mayabot.mynlp</groupId>
+      <artifactId>mynlp-classification</artifactId>
+      <version>2.0.0-BETA10</version>
+    </dependency>
+```
+
+文本分类使用了Facebook的FastText算法，java版本fasttext实现已经剥离到另一个项目[fastText4j](https://github.com/mayabot/fastText4j)。
+这里提供一个开箱即用的分类API，你只需要给出无需预先分词语料即可训练分类模型。
+
+语料的格式可以是：
+>__label__pos 一般设施不错其他一般早餐也不错
+>__label__neg 服务极差价格高地点环境偏房间条件能有一星 
+
+其中__label__是分类标签的前缀。
+
+```java
+FastText model = FasttextClassification.train(trainFile, 100, 0.05, 20);
+model.saveModel("example.data/hotel.model");
+```
+第一行是训练模型，第二行是保存模型文件，就是这么简单。这里给出的三个参数是向量维度、学习率、epoch。
+你可以通过TrainArgs传递更为复杂的参数给训练器，这些参数和Facebook原版的Fasttext算法一致。
+
+有了训练模型，我们就可以进行预测了。
+```java
+FastText model = FastText.loadModel("example.data/hotel.model", false);
+String result = FasttextClassification.predict(model, "两间房只给两条毛巾加一条毛巾要收费5元太过份吧");
+```
+第一行加载模型，第二行就可以进行预测了。
+
+Fasttext除了进行文本分类外，另外很大的作用是进行词向量训练。
+
+
 ## 拼音
+Maven项目中添加依赖
+```
+    <dependency>
+      <groupId>com.mayabot.mynlp</groupId>
+      <artifactId>mynlp-pinyin</artifactId>
+      <version>2.0.0-BETA10</version>
+    </dependency>
+```
+
 
 ## 简繁转换
+```
+    <dependency>
+      <groupId>com.mayabot.mynlp</groupId>
+      <artifactId>mynlp-transform</artifactId>
+      <version>2.0.0-BETA10</version>
+    </dependency>
+```
 
 ## 文本摘要
+```
+    <dependency>
+      <groupId>com.mayabot.mynlp</groupId>
+      <artifactId>mynlp-summary</artifactId>
+      <version>2.0.0-BETA10</version>
+    </dependency>
+```
+
