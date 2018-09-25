@@ -1,9 +1,9 @@
   * [首页](Home.md)
-    * 为什么面向Project
-    * 模块结构
+    * [为什么是面向Project](Home.md#为什么是面向PROJECT)
+    * [项目结构](Home.md#项目结构)
   * [快速教程](QuickTutorial.md)
   * 中文分词
-    * 系统概述
+    * 接口概述
         * Mynlp
         * MynlpTokenizer
         * MynlpAnalyzer
@@ -36,7 +36,7 @@
   * GUICE和系统配置
   * CORE基础数据结构
     * DAT
-    * BINTrie
+    * BinTrie
     * Ahocorasick
     * FST
     * 分段器
