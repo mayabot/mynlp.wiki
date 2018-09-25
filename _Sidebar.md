@@ -1,6 +1,6 @@
   * [首页](Home)
-    * [为什么是面向Project](Home.md#为什么是面向PROJECT)
-    * [项目结构](Home.md#项目结构)
+    * [为什么是面向Project](Home#为什么是面向PROJECT)
+    * [项目结构](Home#项目结构)
   * [快速教程](QuickTutorial)
   * 中文分词
     * 接口概述
@@ -9,9 +9,9 @@
         * MynlpAnalyzer
     * 基于Wordnet和wordpath的通用架构
     * [开箱即用的TokenizerBuilder](Home)
-      * [Core分词](Home.md)
-      * [CRF分词](Home.md)
-    * [基础组件](Home.md)
+      * [Core分词](Home)
+      * [CRF分词](Home)
+    * [基础组件](Home)
         * CharNormalize
         * WordnetInitializer
         * WordPathProcessor
@@ -20,9 +20,9 @@
             * 地名
             * 组织机构
         * WordTermCollector
-        * [MynlpAnalyzer](MynlpAnalyzer.md)
-            * [PunctuationFilter](MynlpAnalyzer.md#PunctuationFilter)
-            * [StopwordFilter](MynlpAnalyzer.md#StopwordFilter)
+        * [MynlpAnalyzer](MynlpAnalyzer)
+            * [PunctuationFilter](MynlpAnalyzer#PunctuationFilter)
+            * [StopwordFilter](MynlpAnalyzer#StopwordFilter)
     * 感知机
     * 菜谱
         * 如何。。。
