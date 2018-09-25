@@ -1,6 +1,6 @@
 # 中文分词
 
-* [主要接口和类](segment-interface)
+* [接口总览](segment-interface)
 * [Wordnet和wordpath](Wordnet)
 * [基于Wordnet和wordpath的通用架构](WordnetFramework)
 * [开箱即用的TokenizerBuilder](Home)
