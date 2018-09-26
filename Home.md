@@ -32,4 +32,5 @@ mynlp-cli | 命令行工具
 mynlp-cli是一个命令行应用程序，没有发布到Maven中央仓库。
 
 目前处于mynlp项目发布初期，我们邀请大家一起来进行讨论，以帮助Mynlp改进。
-![WeChatGourp](https://cdn.mayabot.com/nlp/wiki-images/wechat.jpg)
+
+<img src="https://cdn.mayabot.com/nlp/wiki-images/wechat.jpg" width="250">
