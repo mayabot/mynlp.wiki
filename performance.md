@@ -7,6 +7,17 @@
 
 ## 执行耗时
 
+在关闭命名实体识别，其他特性全开的情况下：
+```java
+MynlpTokenizer tokenizer = new CoreTokenizerBuilder()
+                .setPersonRecognition(false)
+                .setOrganizationRecognition(false)
+                .setPlaceRecognition(false)
+                .build();
+```
+在2.6 GHz Intel Core i7的笔记本上，预热一遍后，对红楼梦文本2.6M文件进行测试，Mynlp分词最快耗时786ms，速度约为114K字/秒。
+
+
 TODO
 
 欢迎大家在ISSUE中提交在你的环境中对不同分词器的性能对比数据，帮助我们改进Mynlp。
