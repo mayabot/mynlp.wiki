@@ -1,23 +1,23 @@
 # 中文分词
 
-* [接口总览](segment-interface)
 * [Wordnet和wordpath](Wordnet)
-* [基于Wordnet和wordpath的通用架构](WordnetFramework)
-* [开箱即用的TokenizerBuilder](Home)
-  * [Core分词](Home)
-  * [CRF分词](Home)
-* [基础组件](Home)
-    * CharNormalize
-    * WordnetInitializer
-    * WordPathProcessor
-    * OptimizeWordPathProcessor
-        * 人名
-        * 地名
-        * 组织机构
-    * WordTermCollector
-    * [MynlpAnalyzer](MynlpAnalyzer)
+* [基于Wordnet和wordpath的架构](WordnetFramework)
+* [WordnetTokenizerBuilder](WordnetTokenizerBuilder)
+* [开箱即用的TokenizerBuilder](TokenizerBuilderList)
+  * [Core分词](TokenizerBuilderList#core)
+  * [CRF分词](TokenizerBuilderList#crf)
+* [基础组件](Component)
+    * [CharNormalize](Component)
+    * [WordnetInitializer](Component)
+    * [WordPathProcessor](Component)
+    * [OptimizeWordPathProcessor](Component)
+        * [人名](Component)
+        * [地名](Component)
+        * [组织机构](Component)
+    * [WordTermCollector](Component)
+* [MynlpAnalyzer](MynlpAnalyzer)
         * [PunctuationFilter](MynlpAnalyzer#PunctuationFilter)
         * [StopwordFilter](MynlpAnalyzer#StopwordFilter)
-    * 感知机
-    * 菜谱
-        * 如何。。。
+* 感知机(开发中)
+* [Recipes](Recipes)
+  * 如何。。。
