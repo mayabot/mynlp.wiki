@@ -9,7 +9,7 @@
     * [文本摘要](QuickTutorial#文本摘要)
   * [中文分词](segment)
       * [Wordnet和wordpath](Wordnet)
-      * [基于Wordnet和wordpath的架构](WordnetFramework)
+      * [基于Wordnet的分词架构图](WordnetFramework)
       * [WordnetTokenizerBuilder](WordnetTokenizerBuilder)
       * [开箱即用分词器](TokenizerBuilderList)
         * [Core分词](TokenizerBuilderList#core)
