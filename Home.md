@@ -30,3 +30,6 @@ mynlp-cli | 命令行工具
 
 >mynlp-segment-resources的maven有独立版本号，目前是1.1.1。因为词典资源更新并不频繁，且有18M大小，所以没有跟随主版本。<br>
 mynlp-cli是一个命令行应用程序，没有发布到Maven中央仓库。
+
+目前处于mynlp项目发布初期，我们邀请大家一起来进行讨论，以帮助Mynlp改进。
+![WeChatGourp](https://cdn.mayabot.com/nlp/wiki-images/wechat.jpg)
