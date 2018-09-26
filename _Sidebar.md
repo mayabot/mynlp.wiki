@@ -1,14 +1,12 @@
   * [首页](Home)
     * [为什么是面向Project](Home#为什么是面向PROJECT)
     * [项目结构](Home#项目结构)
-    
   * [5分钟教程](QuickTutorial)
     * [分词](QuickTutorial#分词)
     * [文本分类](QuickTutorial#文本分类)
     * [拼音](QuickTutorial#拼音)
     * [简繁转换](QuickTutorial#简繁转换)
     * [文本摘要](QuickTutorial#文本摘要)
-    
   * [中文分词](segment)
       * [Wordnet和wordpath](Wordnet)
       * [基于Wordnet和wordpath的架构](WordnetFramework)
@@ -20,7 +18,6 @@
       * [MynlpAnalyzer](MynlpAnalyzer)
       * [感知机(开发中)](perceptron)
       * [Recipes](Recipes)
-      
   * [文本分类](classification)
     * [酒店评论情感分析实例](classification#酒店评论情感分析实例)
   * [拼音转换](Pinyin)
