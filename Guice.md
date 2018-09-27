@@ -51,6 +51,9 @@ setDataDir(String dataDir) | 设置Data目录，默认当前工作目录的data�
 setCacheDir(String cacheDir) | 设置缓存目录，默认 java.io.temp
 set(String key, String value) | 设置配置项
 
+Mynlp我们不打算使用任何形式的`配置文件`，因为我觉得配置文件是个糟糕的设计，用户经常不知道配置文件应该放在哪里？
+配置文件里面到底有哪些配置项。所以在Mynlp里面通过API的方式去解决，让用户自己去决定如果配置系统。
+
 ### 从Mynlp访问对象
 Mynlps代理了Guice的getInstance方法 `Mynlps.getInstance(Class<T> class)`就可以返回任意的对象了。
 
