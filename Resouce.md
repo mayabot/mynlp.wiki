@@ -17,6 +17,25 @@ mynlpEnv.loadResource("dictionary/core/CoreNatureDictionary.txt")
 那么就会从/opt/mynlp/data/dictionary/core/CoreNatureDictionary.txt尝试加载资源，如果找到就返回，
 找不大就返回null，由后续NlpResourceFactory继续处理。
 
+#### 设置Data的目录
+
+如果你不需要从文件目录加载资源，可以跳过本小结。
+
+默认的data目录是当前工作目录下的data文件夹。<br>
+设置data目录的位置有很多种：
+1. 设置JVM系统属性`mynlp.data`<br>
+JVM系统启动参数-Dmynlp.data=/opt/xxdata
+
+2. 通过API设置
+```java
+Mynlps.install(mynlpBuilder -> {
+            mynlpBuilder.setDataDir("/opt/xxdata");
+        });
+```
+这个代码需要在系统启动之初执行。
+
+
+
 ### Classpath
 Jar包mynlp-segment-resources里面就包含了默认的各种词典文件，放在Jar里面对普通用户是非常友好的，
 无需关系具体的文件位置，只要在Mavne或者Gradle中引用依赖即可。
