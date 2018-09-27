@@ -30,6 +30,7 @@ zhao|shang|yin|hang|tui|chu|chao|chao|ying|li|cai|chan|pin
 ```
 
 你还可以进行通过这些方法进行控制：
+
 Method | 描述
 --- | ---
 skipNull | 默认false。 忽略null值
