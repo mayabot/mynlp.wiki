@@ -1,4 +1,20 @@
-## SentenceIndexWordCollector
+# 索引分词
+mynlp中没有专门的索引分词器，是在WordTermCollector中实现这个功能的。
+
+```java
+ MynlpTokenizer tokenizer = MynlpTokenizers.
+                coreTokenizerBuilder()
+                .sentenceIndexCollector() //启用索引分词的收集方式
+                .build();
+```
+或者
+```java
+        MynlpTokenizer tokenizer = MynlpTokenizers.
+                coreTokenizerBuilder()
+                .setTermCollector(new SentenceIndexWordCollector())
+                .build();
+```
+
 SentenceIndexWordCollector这个功能比较复杂，有很多参数可以设置，
 
 - longWordLength
