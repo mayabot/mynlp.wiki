@@ -1,6 +1,6 @@
 * [首页](Home)
   * [项目结构](Home#项目结构)
-  * [为什么是面向Project](Home#为什么是面向PROJECT)
+  * [Mynlp项目介绍](Home#Mynlp项目介绍)
 * [5分钟教程](QuickTutorial)
   * [分词](QuickTutorial#分词)
   * [文本分类](QuickTutorial#文本分类)
