@@ -76,4 +76,4 @@ mynlp中非常注重设计解耦和代码可读性，让有分词算法开发能
 
 
 如果你对mynlp有任何疑问或建议请加入微信群一起来进行讨论，以帮助Mynlp改进。<br>
-<img src="https://cdn.mayabot.com/nlp/wiki-images/wechat.jpg" width="250">
+<img src="https://cdn.mayabot.com/nlp/wiki-images/wechat2.jpg" width="250">
