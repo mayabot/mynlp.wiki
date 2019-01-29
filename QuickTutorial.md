@@ -1,66 +1,69 @@
-# 5分钟教程
+# Quick Tutorial
 
-## 分词
-在Maven项目中添加依赖
+
+### Installation
+
+mynlp由多模块构成，每个模块都发行JAR到maven仓库中（`groupId=com.mayabot.mynlp`），您可以直接在项目中引用。
+
+模块（artifactId） | 功能描述
+------------ | -------------
+mynlp-core | 基础功能 Guice、logger、资源、基础数据结构和算法
+mynlp-segment | 中文分词
+mynlp-pinyin | 文字转拼音
+mynlp-transform | 繁简体互转
+mynlp-classification | 文本分类
+mynlp-summary | 文本摘要
+mynlp-perceptron | 感知机
+
+如使用分词功能，只需要引入:
 ```
     <dependency>
       <groupId>com.mayabot.mynlp</groupId>
       <artifactId>mynlp-segment</artifactId>
-      <version>2.0.0-BETA10</version>
+      <version>2.0.0</version>
     </dependency>
 ```
+> version请使用Maven仓库中最新版本
+
+> 如果你比较懒，引入`mynlp-all`一个JAR包，即可包括分词、拼音、感知机、简繁体这些功能。
+
+## 分词
+在Maven项目中添加依赖
+
 
 ### MynlpTokenizer
 
 MynlpTokenizer是分词器接口,关注对char[]进行分词计算。
 
 ```java
-MynlpTokenizer tokenizer = MynlpTokenizers.coreTokenizer();
-tokenizer.tokenToStringList("早上好");
+MynlpTokenizer tokenizer = Tokenizers.coreTokenizer();
+Sentence sentence = tokenizer.parse("早上好");
+System.out.println(sentence.asWordList());
 ```
+coreTokenizer返回的是CORE分词器，它以二元语言模型+Viterbi为基础的分词算法，特点是高性能、排除歧义、高度自定义，
+适应大部分场景。
 
-MynlpTokenizer接口的方法:
+`MynlpTokenizer`是分词算法的底层接口，它是多线程安全的，相同功能的MynlpTokenizer只需要一个实例即可。
+MynlpTokenizer接口关注的是如何把长度有限的一小段文本进行分词。
 
-方法 | 功能
---------------- | -----------
-token(char[] text, Consumer<WordTerm> consumer) | 底层接口，向Consumer按顺序发送WordTerm对象
-List<WortTerm> tokenToTermList(String text) | 便捷方法，返回List<WortTerm>
-List<String> tokenToStringList(String text) | 便捷方法，返回List<String>
->WordTerm代表一个词对象，另外存储了词性、偏移量、子词等其他信息
->MynlpTokenizer是多线程安全的，相同功能的MynlpTokenizer只需要一个实例即可。
 
 ### MynlpAnalyzer
-MynlpTokenizer是一个面向短文本的处理器，在处理大文本是需要使用`MynlpAnalyzer`。
-`MynlpAnalyzer`是面向Reader的分词接口，同时提供过过滤器功能（停用词和标点符号）
+`MynlpAnalyzer`是面向Reader的分词接口，它关注无限长度的文本进行分词，同时提供过过滤器功能（停用词和标点符号）。
+MynlpAnalyzer是对MynlpTokenizer的包装。
 
 ```java
-MynlpTokenizer tokenizer = MynlpTokenizers.coreTokenizer();
-MynlpAnalyzer analyzer = MynlpAnalyzers.standard(tokenizer);
+MynlpAnalyzer analyzer = new DefaultMynlpAnalyzer(Tokenizers.coreTokenizer());
 Reader reader = new StringReader("假装这是一个大文本");
 Iterable<WordTerm> result = analyzer.parse(reader);
 ```
-MynlpAnalyzers.standard内置了停用词和标点过滤器，当然你也可以选择没有过滤或者自定义过滤的实现，在后续高级使用
+Analyzers.standard内置了停用词和标点过滤器，当然你也可以选择没有过滤或者自定义过滤的实现，在后续高级使用
 场景中，会详细介绍。
 
-MynlpAnalyzer接口两个核心方法:
-
-方法 | 功能
---------------- | -----------
-Iterable<WordTerm> parse(Reader reader) | 返回Iterable<WordTerm>
-Stream<WordTerm> stream(Reader reader) | 返回JDK8的Stream<WordTerm>接口实现
 >MynlpAnalyzer也是线程安全的，相同逻辑单例即可。MynlpAnalyzer返回的Iterable或Stream是延迟计算的。
 
 如何构造MynlpTokenizer各种扩展实现，在后面的文档中会详细介绍。
 
 ## 文本分类
-Maven项目中添加依赖
-```
-    <dependency>
-      <groupId>com.mayabot.mynlp</groupId>
-      <artifactId>mynlp-classification</artifactId>
-      <version>2.0.0-BETA10</version>
-    </dependency>
-```
 
 文本分类使用了Facebook的FastText算法，java版本fasttext实现已经剥离到另一个项目[fastText4j](https://github.com/mayabot/fastText4j)。
 这里提供一个开箱即用的分类API，你只需要给出无需预先分词语料即可训练分类模型。
@@ -89,14 +92,7 @@ Fasttext除了进行文本分类外，另外很大的作用是进行词向量训
 
 
 ## 拼音
-Maven项目中添加依赖
-```
-    <dependency>
-      <groupId>com.mayabot.mynlp</groupId>
-      <artifactId>mynlp-pinyin</artifactId>
-      <version>2.0.0-BETA10</version>
-    </dependency>
-```
+
 如果你么有自定需求，那么只需如下调用：
 ```java
 PinyinResult result = Pinyins.convert("招商银行推出朝朝盈理财产品");
@@ -108,16 +104,7 @@ pinyin模块还支持配置扩展多音词词典文件、动态添加多音词�
 
 ## 简繁转换
 
-Maven项目中添加依赖
-```
-    <dependency>
-      <groupId>com.mayabot.mynlp</groupId>
-      <artifactId>mynlp-transform</artifactId>
-      <version>2.0.0-BETA10</version>
-    </dependency>
-```
 
-简体转繁体
 ```java
 Simplified2Traditional s2t = TransformService.simplified2Traditional();
 s2t.transform("软件和体育的艺术");
@@ -134,7 +121,7 @@ t2s.transform("軟件和體育的藝術");
     <dependency>
       <groupId>com.mayabot.mynlp</groupId>
       <artifactId>mynlp-summary</artifactId>
-      <version>2.0.0-BETA10</version>
+      <version>2.0.0</version>
     </dependency>
 ```
 文本摘要包含了两个简单TextRank的实现。
