@@ -22,11 +22,11 @@ mynlpEnv.loadResource("core-dict/CoreDict.txt")
 ```
 这段代码执行时，会依次从下面几个来源尝试加载。
 
-### 数据目录
+### 1.数据目录
 
 从${dataDir}/core-dict/CoreDict.txt尝试加载资源。
 
-### 数据目录下的JAR文件
+### 2.数据目录下的JAR文件
 mynlp在cdn中发行资源文件时，会把资源打包在jar文件发布，这些jar会在使用时自动下载，并保存在${dataDir}目录下，
 比如有个叫`mynlp-resource-coredict-1.0.0.jar`存放在数据目录下，这个jar中存在一个路径为core-dict/CoreDict.txt的
 文件。
@@ -34,7 +34,7 @@ mynlp在cdn中发行资源文件时，会把资源打包在jar文件发布，这
 会在${dataDir}/mynlp-resource-coredict-1.0.0.jar!/core-dict/CoreDict.txt这位置尝试加载文件。
 
 
-### Classpath
+### 3.Classpath
 从${classpath}/core-dict/CoreDict.txt尝试加载资源。
 
 如果第一次找到资源，那么立刻返回，不执行后续逻辑。
