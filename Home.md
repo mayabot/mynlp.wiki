@@ -12,37 +12,6 @@
 * 无痛使用：无配置文件、自动下载资源文件
 
 
-### 文档目录
-* [5分钟教程](QuickTutorial)
-* [分词](QuickTutorial#分词)
-* [文本分类](QuickTutorial#文本分类)
-* [拼音](QuickTutorial#拼音)
-* [简繁转换](QuickTutorial#简繁转换)
-* [文本摘要](QuickTutorial#文本摘要)
-* [中文分词](segment)
-  * [Wordnet和wordpath](Wordnet)
-  * [基于Wordnet的分词架构图](WordnetFramework)
-  * [分词器Builder API](WordnetTokenizerBuilder)
-  * [开箱即用分词器](TokenizerBuilderList)
-    * [Core分词](TokenizerBuilderList#core)
-    * [CRF分词](TokenizerBuilderList#crf)
-  * [基础组件](Component)
-  * [MynlpAnalyzer](MynlpAnalyzer)
-  * [感知机(开发中)](perceptron)
-  * [Recipes](Recipes)
-* [文本分类](classification)
-* [酒店评论情感分析实例](classification#酒店评论情感分析实例)
-* [词嵌入Fasttext](Fasttext)
-* [拼音转换](Pinyin)
-* [资源加载](Resouce)
-* [GUICE和系统设置](Guice)
-* [日志](Logger)
-* [mynlp-cli命令行工具(开发中)](CLI)
-* [性能对比](performance)
-* [如何贡献](HowToContribute)
-
-
-
 ### 开发过程介绍
 
 mayabot在早期项目中使用ansj和Hanlp来实现分词相关功能，在项目实际中有很多定制化和高性能的需求，不得不修改源代码才能
