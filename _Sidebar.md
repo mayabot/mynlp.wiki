@@ -6,6 +6,7 @@
   * [拼音转换](QuickTutorial#拼音)
   * [简繁转换](QuickTutorial#简繁转换)
   * [文本摘要](QuickTutorial#文本摘要)
+---
 * [中文分词](segment)
   * [分词器算法](TokenizerBuilderList)
   * [索引分词](index)
@@ -19,9 +20,8 @@
 * [拼音转换](Pinyin)
 * [感知机](perceptron)
 ---
-* 系统架构
-* [资源文件加载](Resouce)
-* [GUICE和系统设置](Guice)
+* [系统架构](system)
+* [资源文件加载](resources)
 * [日志](Logger)
 * [性能](performance)
 ---

@@ -54,25 +54,4 @@ set(String key, String value) | 设置配置项
 Mynlp我们不打算使用任何形式的`配置文件`，因为我觉得配置文件是个糟糕的设计，用户经常不知道配置文件应该放在哪里？
 配置文件里面到底有哪些配置项。所以在Mynlp里面通过API的方式去解决，让用户自己去决定如果配置系统。
 
-### 从Mynlp访问对象
-Mynlps代理了Guice的getInstance方法 `Mynlps.getInstance(Class<T> class)`就可以返回任意的对象了。
 
-例如获取系统默认的核心词典单例对象
-```java
-CoreDictionary coreDictionary = Mynlps.getInstance(CoreDictionary.class);
-```
-
-假设你有一个类
-```java
-class Foo{
-    public YouClass(CoreDictionary coreDictionary){
-        ...
-    }
-}
-```
-你可以通过Guice来创建你的Foo对象
-```java
-Foo coreDictionary = Mynlps.getInstance(Foo.class);
-```
-构造函数的CoreDictionary会被自动传递进来。当然你每次调用getInstance都会创建一个新的
-Foo对象，因为你没有声明它是单例。
