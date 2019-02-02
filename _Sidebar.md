@@ -17,10 +17,12 @@
   * [常见案例和解决方案](Recipes)
 * [文本分类 & fastText](classification)
 * [拼音转换](Pinyin)
-* [感知机(开发中)](perceptron)
-* 系统结构和相关功能
-    * [资源加载](Resouce)
-    * [GUICE和系统设置](Guice)
-    * [日志](Logger)
-* [性能对比](performance)
+* [感知机](perceptron)
+---
+* 系统架构
+* [资源文件加载](Resouce)
+* [GUICE和系统设置](Guice)
+* [日志](Logger)
+* [性能](performance)
+---
 * [如何贡献](HowToContribute)

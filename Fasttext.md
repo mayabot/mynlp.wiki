@@ -1,1 +1,0 @@
-项目独立到 https://github.com/mayabot/fastText4j 。
