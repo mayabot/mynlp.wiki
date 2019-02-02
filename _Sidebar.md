@@ -20,7 +20,7 @@
 * [拼音转换](Pinyin)
 * [感知机](perceptron)
 ---
-* [系统架构](system)
+* [系统架构与系统设置](system)
 * [资源文件加载](resources)
 * [日志](Logger)
 * [性能](performance)
