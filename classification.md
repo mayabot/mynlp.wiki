@@ -1,6 +1,8 @@
 # 文本分类
 fastText算法是Facebook提出了词嵌入和文本分类算法，训练速度非常高效，准确率大于90%以上。
 
+[fastText4j](https://github.com/mayabot/fastText4j)是mayabot开源的另外一个独立的项目。
+
 在[文本分类API](QuickTutorial#文本分类)中详细介绍了具体用法，这里稍微提及一下大致的原理。
 
 ![](images/fasttext-c.png)

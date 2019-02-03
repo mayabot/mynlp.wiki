@@ -28,40 +28,51 @@ mynlp-perceptron | 感知机
 > 如果你比较懒，引入`mynlp-all`一个JAR包，即可包括分词、拼音、感知机、简繁体这些功能。
 
 ## 分词
-在Maven项目中添加依赖
 
-
-### MynlpTokenizer
-
-MynlpTokenizer是分词器接口,关注对char[]进行分词计算。
+### Core分词
 
 ```java
 MynlpTokenizer tokenizer = Tokenizers.coreTokenizer();
 Sentence sentence = tokenizer.parse("早上好");
 System.out.println(sentence.asWordList());
 ```
+
 coreTokenizer返回的是CORE分词器，它以二元语言模型+Viterbi为基础的分词算法，特点是高性能、排除歧义、高度自定义，
 适应大部分场景。
 
-`MynlpTokenizer`是分词算法的底层接口，它是多线程安全的，相同功能的MynlpTokenizer只需要一个实例即可。
+`MynlpTokenizer`是分词算法的通用接口，它是多线程安全的，相同功能的MynlpTokenizer只需要一个实例即可。
 MynlpTokenizer接口关注的是如何把长度有限的一小段文本进行分词。
 
+MynlpTokenizer关注对有限长度的字符串进行分词计算，比如一句话分词。
 
-### MynlpAnalyzer
-`MynlpAnalyzer`是面向Reader的分词接口，它关注无限长度的文本进行分词，同时提供过过滤器功能（停用词和标点符号）。
-MynlpAnalyzer是对MynlpTokenizer的包装。
+那么如果需要对打断文本进行分词，那么MynlpTokenizer就不能胜任了，因为它会消耗不确定大的内存。
+`MynlpAnalyzer`是面向Reader的分词接口，它关注无限长度的文本进行分词，同时提供过过滤器功能（停用词和标点符号）,是对MynlpTokenizer接口的上层包装。
 
 ```java
 MynlpAnalyzer analyzer = new DefaultMynlpAnalyzer(Tokenizers.coreTokenizer());
 Reader reader = new StringReader("假装这是一个大文本");
 Iterable<WordTerm> result = analyzer.parse(reader);
 ```
-Analyzers.standard内置了停用词和标点过滤器，当然你也可以选择没有过滤或者自定义过滤的实现，在后续高级使用
-场景中，会详细介绍。
 
 >MynlpAnalyzer也是线程安全的，相同逻辑单例即可。MynlpAnalyzer返回的Iterable或Stream是延迟计算的。
 
-如何构造MynlpTokenizer各种扩展实现，在后面的文档中会详细介绍。
+### CWS感知机分词
+```java
+MynlpTokenizer tokenizer = Tokenizers.cwsTokenizer();
+Sentence sentence = tokenizer.parse("委内瑞拉总统马杜罗表示他支持议会选举提前到今年举行");
+System.out.println(sentence.asWordList());
+```
+感知机分词器是面向字符序列标注的分词器算法。cwsTokenizer方法返回一个新的感知机分词器实例。
+
+如你所见和Core分词示例相比，只是Tokenizers构建方法调用不一样，其他的API都保持不变。
+
+### 自定义选项
+Tokenizers.coreTokenizer和cwsTokenizer只是返回一个预定义的分词算法实例。你还可以通过Builder创建自定义选项的分词器。
+```java
+MynlpTokenizer tokenizer = Tokenizers.coreTokenizerBuilder().setEnablePOS(false).build();
+```
+阅读【中文分词】章节的文档，了解更多高级定制的方法和技巧。
+
 
 ## 文本分类
 
@@ -104,7 +115,6 @@ pinyin模块还支持配置扩展多音词词典文件、动态添加多音词�
 
 ## 简繁转换
 
-
 ```java
 Simplified2Traditional s2t = TransformService.simplified2Traditional();
 s2t.transform("软件和体育的艺术");
@@ -117,13 +127,6 @@ t2s.transform("軟件和體育的藝術");
 ```
 
 ## 文本摘要
-```
-    <dependency>
-      <groupId>com.mayabot.mynlp</groupId>
-      <artifactId>mynlp-summary</artifactId>
-      <version>2.0.0</version>
-    </dependency>
-```
 文本摘要包含了两个简单TextRank的实现。
 
 关键字摘要

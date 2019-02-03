@@ -52,4 +52,4 @@ allprojects {
 }
 ```
 ## IDE环境
-你可以随意选择IDEA或者Eclipse进行开发。
+因为部分代码使用kotlin开发，所以使用IDEA进行开发可能会比较方便。
