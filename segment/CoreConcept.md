@@ -1,6 +1,6 @@
 # 核心概念
 
-> 写文档比写程序要复杂繁琐的多！！！
+> 写文档比写程序要复杂繁琐的多，所以这份文档在不断优化中，如果您觉得哪里看不懂或者编写错误，请协助一起完善！！！
 
 在涉及具体分词算法之前，mynlp先进行了接口抽象，主要目的是让分词逻辑组件化、插件化。
 
@@ -60,7 +60,6 @@ Wordnet是表达一段文本的多个分词可能性的路径，所以必定是�
 不容易理解。
 
 
-
 这里我们使用BitSet来表示唯一分词路径。
 ![Wordpath](images/wordpath.png)
 图中的字之间的斜线，表示要切断。我们用bitset中和字对应的Index，设置为true。
@@ -69,3 +68,15 @@ Wordnet是表达一段文本的多个分词可能性的路径，所以必定是�
 就是这么简单，使用这种数据结构的好处是，combine或者划词的操作非常简单，而且内存上消耗非常非常低。
 
 wordpath和wordnet可进行双向关联，你在wordpath中划定一个词语后，对应的wordnet中也会创建对应的Vertex节点。
+
+## PipelineTokenizer
+
+`MynlpTokenizer`是分词器的接口定义，但是我们并不打算为每一个分词器算法实现一天特别的Class，原因有很多，最主要的是
+不同分词器之间会有很多重复的功能代码。我们这里只提供一个实现`PipelineTokenizer`。
+
+PipelineTokenizer本身并不关心分词算法和业务逻辑是什么，它把分词逻辑分拆委托给其他接口，它只是负责执行流程控制。
+也就是利用管线把各种部件组合起来，mynlp内部预先实现了各种部件，如email、自定义词典、纠错、词性分析等。系统的扩展性
+也正是得益于这这pipeline模式，您可以自由装配和扩展实现。
+
+![Wordnet Framework](images/wordnet-framework.jpg)
+>WordnetInitializer现改名为WordSplitAlgorithm
