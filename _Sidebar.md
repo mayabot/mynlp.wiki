@@ -10,16 +10,16 @@
 * 中文分词
   * [核心概念](CoreConcept)
   * 分词器算法
-    * CORE分词
-    * CWS感知机分词
-  * 词性分析
+    * [CORE分词](Core)
+    * [CWS感知机分词](CWS)
+    * [AtomSplitAlgorithm](AtomSplitAlgorithm)
+  * [词性分析](POS)
   * [人名识别](PersonName)
-  * NER命名实体识别
-  * 自定义词典
-  * 分词纠错
-  * 收集器与索引分词
+  * [NER命名实体识别](NER)
+  * [自定义词典](CustomDict)
+  * [分词纠错](correction)
+  * [收集器与索引分词](index)
   * [各种处方](Recipes)
-  * 词典、模型训练
   * [感知机](perceptron)
   * [资源文件列表](rsList)
 ---

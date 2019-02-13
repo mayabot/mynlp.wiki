@@ -1,4 +1,4 @@
-### 用户自定义词典
+## 用户自定义词典
 如果你开启了CustomDictionaryProcessor，默认它启用了dictionary/custom/CustomDictionary.txt和dictionary/custom/现代汉语补充词库.txt
 两个扩展词库。
 
@@ -10,6 +10,7 @@
 用户自定义词典，只能去做合并，比如"利用碎片化的时间"，分成"利用、碎片、化、的、时间"，此时定义词典加入`碎片化`，可以影响分词结果。
 
 自定义词典一般有几种自定义需求：
+
 #### 你有一份自己定制的词典文件
 ```java
     File dictFile = new File("/xxx/foo.dict");

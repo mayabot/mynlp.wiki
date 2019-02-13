@@ -78,5 +78,12 @@ PipelineTokenizer本身并不关心分词算法和业务逻辑是什么，它把
 也就是利用管线把各种部件组合起来，mynlp内部预先实现了各种部件，如email、自定义词典、纠错、词性分析等。系统的扩展性
 也正是得益于这这pipeline模式，您可以自由装配和扩展实现。
 
-![Wordnet Framework](images/wordnet-framework.jpg)
->WordnetInitializer现改名为WordSplitAlgorithm
+PipelineTokenizer由WordSplitAlgorithm、WordpathProcessor（多个）、WordTermCollector、BestPathAlgorithm组成。
+
+
+接口|描述
+--- | ---
+WordSplitAlgorithm | 基础分词切分算法
+WordpathProcessor | 对已经确定的一条分词路径进行处理的逻辑
+BestPathAlgorithm | 从Wordnet中选择一条最优路径算法
+WordTermCollector | 结果收集器，从Wordnet和WordPath中提取分词结果。
