@@ -22,6 +22,7 @@
   * [各种处方](Recipes)
   * [感知机](perceptron)
   * [资源文件列表](rsList)
+  * [词性标注集说明](词性说明表)
 ---
 * [文本分类 & fastText](classification)
 * [拼音转换](Pinyin)
