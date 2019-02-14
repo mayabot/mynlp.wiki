@@ -14,6 +14,7 @@
     * [CWS感知机分词](CWS)
     * [AtomSplitAlgorithm](AtomSplitAlgorithm)
   * [词性分析](POS)
+  * [词性标注集说明](词性说明表)
   * [人名识别](PersonName)
   * [NER命名实体识别](NER)
   * [自定义词典](CustomDict)
@@ -22,7 +23,6 @@
   * [各种处方](Recipes)
   * [感知机](perceptron)
   * [资源文件列表](rsList)
-  * [词性标注集说明](词性说明表)
 ---
 * [文本分类 & fastText](classification)
 * [拼音转换](Pinyin)
