@@ -1,4 +1,4 @@
-# Mynlp: 一个高性能、模块化、可扩展的中文NLP工具包
+# Mynlp: 高性能、模块化、可扩展的中文NLP工具包
 
 
 ## 功能模块和资源
@@ -45,7 +45,3 @@ Maven：
   <version>${VERSION}</version>
 </dependency>
 ```
-
-## 目录
-
-xxx
