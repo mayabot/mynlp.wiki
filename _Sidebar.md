@@ -1,12 +1,4 @@
 * [首页](Home)
-* [Quick Tutorial](QuickTutorial)
-  * [安装](QuickTutorial#Installation)
-  * [中文分词示例](QuickTutorial#分词)
-  * [文本分类示例](QuickTutorial#文本分类)
-  * [拼音转换示例](QuickTutorial#拼音)
-  * [简繁转换示例](QuickTutorial#简繁转换)
-  * [文本摘要示例](QuickTutorial#文本摘要)
----
 * 中文分词
   * [核心概念](CoreConcept)
   * 分词器算法
