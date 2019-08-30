@@ -1,45 +1,112 @@
 ## 资源加载
 
-Mynlp的jar发行包中是不包含任何词典和模型资源文件的。这样设计的好处和目的在这里不多说。
 
-分词或者其他子系统都有加载词典和模型文件的需求，在实际业务场景中文件资源的读取也有很多方面的需求，
-比如覆盖默认的词典文件，从数据库或自定义系统里面加载等，所以mynlp把资源加载作为独立的逻辑抽取出来。
-mynlp不限制资源存储的位置、形式。
+资源文件被独立发布到group=com.mayabot.mynlp.resource下。
 
-设计目标：
-1、统一的资源加载API
-2、从多个位置加载资源
-3、用户自定义NlpResourceFactory，以实现自定义策略，如从数据库中加载词典内容。
+Name(artifactId) | Version | 尺寸 |desc | 默认导入
+------ | ----- | --- | --- | ---
+mynlp-resource-coredict | 1.0.0 | 19.1M | 核心词典 | 是
+mynlp-resource-pos | 1.0.0 | 18.4M | 词性标注模型 | 是
+mynlp-resource-ner | 1.0.0 | 14.1M |命名实体识别、人名识别模型 | 是
+mynlp-resource-cws | 1.0.0 |65.5M |感知机分词模型 | 否
+mynlp-resource-custom | 1.0.0 | 2.3M | 常见自定义扩展词库 | 否
 
-内部在需要加载资源地方调用`mynlpEnv.loadResource(String resourceName)`方法，即可返回资源对象。
+coredict \ pos \ ner 默认被segment模块依赖。因为cws文件过大，如果使用了感知机分词，自行导入依赖。
 
+### maven仓库加速
+由于国内访问maven过慢，容易导致资源文件无法下载。请更具你的mavne或者gradle环境，自行设置阿里云或者华为云镜像加速。
 
-Mynlp默认提供了默认实现的资源加载策略。
+- 华为云 'https://mirrors.huaweicloud.com/repository/maven/'
+- 阿里云 'http://maven.aliyun.com/nexus/content/groups/public/'
 
+gradle加速配置实例：
+修改~/init.gradle文件
+```groovy
+allprojects {
 
-```java
+    repositories {
+        //mavenLocal()
+
+        boolean added = false
+        whenObjectRemoved {
+            if(!added){
+                addLast maven { 
+                          url 'https://mirrors.huaweicloud.com/repository/maven/'
+			//url 'http://maven.aliyun.com/nexus/content/groups/public/'
+                }
+            }
+            added = true
+        }
+
+        all { ArtifactRepository repo ->
+            if (repo instanceof MavenArtifactRepository) {
+                def url = repo.url.toString()
+
+                if (url.contains('org/maven2') || url.startsWith('https://jcenter.bintray.com/')) {
+                    //project.logger.lifecycle "Repository ${repo.url} replaced by $REPOSITORY_URL."
+                    remove repo
+                }
+            }
+        }
+
+    }
+
+    buildscript {
+
+        repositories {
+      
+            maven { url 'https://repo.huaweicloud.com/repository/maven/' }
+
+            all { ArtifactRepository repo ->
+                if (repo instanceof MavenArtifactRepository) {
+                    def url = repo.url.toString()
+                    if (url.contains('org/maven2') || url.startsWith('https://jcenter.bintray.com/')) {
+                    	//project.logger.lifecycle "Repository ${repo.url} replaced by $REPOSITORY_URL."
+                    	remove repo
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+```
+
+### 资源加载器
+MynlpEnv对象负责从系统中加载文件资源，包含三个默认加载器：
+- File
+- JARFile
+- classpath
+
+当你通过maven依赖导入资源文件jar后，classpath加载器会加载到这些资源。
+
+由于一些其他的情况，不希望从classpath中依赖，比如FAT Jar打包过大。
+
+### mynlp.data
+
+资源加载器File和JARFile是从${mynlp.data}指定的目录去加载资源文件，
+默认 ${mynlp.data} = ~/mynlp.data
+
+假设加载资源路径`core-dict/CoreDict.txt`,
+```
 mynlpEnv.loadResource("core-dict/CoreDict.txt")
 ```
-这段代码执行时，会依次从下面几个来源尝试加载。
 
-### 1.数据目录
+- FileLoader 尝试访问 ~/mynlp.data/core-dict/CoreDict.txt
+- JARFile 尝试访问 ~/mynlp.data/*.jar/core-dict/CoreDict.txt
 
-从${dataDir}/core-dict/CoreDict.txt尝试加载资源。
+如果你打算从mynlp.data中加载资源文件，记得从segment依赖中exclude这些资源包
+```
+    compile group: 'com.mayabot.mynlp', name: 'mynlp-segment', version: '3.0.0-beta.1'
+    {
+        exclude group: "com.mayabot.mynlp.resource"
+    }
+```
 
-### 2.数据目录下的JAR文件
-mynlp在cdn中发行资源文件时，会把资源打包在jar文件发布，这些jar会在使用时自动下载，并保存在${dataDir}目录下，
-比如有个叫`mynlp-resource-coredict-1.0.0.jar`存放在数据目录下，这个jar中存在一个路径为core-dict/CoreDict.txt的
-文件。
+### 自定义NlpResourceFactory
+用户自定义NlpResourceFactory，以实现自定义策略，如从数据库中加载词典内容。
 
-会在${dataDir}/mynlp-resource-coredict-1.0.0.jar!/core-dict/CoreDict.txt这位置尝试加载文件。
-
-
-### 3.Classpath
-从${classpath}/core-dict/CoreDict.txt尝试加载资源。
-
-如果第一次找到资源，那么立刻返回，不执行后续逻辑。
-
-### 自定义资源加载策略
 mynlp资源加载默认策略，是从各个地方加载文件类型的资源。如果你需要从数据库、url或其他环境中加载资源，你可以通过实现
 NlpResourceFactory来自定义文件资源加载策略，比如从数据库、HDFS、redis等来源。
 
