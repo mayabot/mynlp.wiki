@@ -20,8 +20,8 @@
 * [拼音转换](Pinyin)
 * [命令行工具](CLI)
 ---
-* [系统架构与系统设置](system)
-* [资源文件加载](resources)
+* [guice和mynlp设置](system)
+* [词典和模型资源](resources)
 * [日志](Logger)
 * [性能](performance)
 ---
