@@ -1,9 +1,9 @@
 * [首页](Home)
 * Lexer
-  * [核心概念](CoreConcept)
+  * [基础架构](CoreConcept)
   * 分词器算法
     * [CORE分词](Core)
-    * [CWS感知机分词](CWS)
+    * [感知机分词](CWS)
     * [AtomSplitAlgorithm](AtomSplitAlgorithm)
   * [词性分析](POS)
   * [词性标注集说明](词性说明表)
@@ -13,7 +13,6 @@
   * [分词纠错](correction)
   * [收集器与索引分词](index)
   * [常见解决方案](Recipes)
-  * [资源文件列表](rsList)
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
