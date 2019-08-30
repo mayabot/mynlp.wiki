@@ -14,6 +14,9 @@
   * [收集器与索引分词](index)
   * [常见解决方案](Recipes)
   * [词典和模型资源](resources)
+  * 数据结构
+    * [Wordnet & Wordpath](wordnet)
+    * 
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
