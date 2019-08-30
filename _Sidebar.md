@@ -12,10 +12,10 @@
   * [自定义词典](CustomDict)
   * [分词纠错](correction)
   * [收集器与索引分词](index)
-  * [各种处方](Recipes)
-  * [感知机](perceptron)
+  * [常见解决方案](Recipes)
   * [资源文件列表](rsList)
 ---
+* [感知机](perceptron)
 * [文本分类 & fastText](classification)
 * [拼音转换](Pinyin)
 ---
