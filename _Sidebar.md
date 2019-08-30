@@ -14,7 +14,6 @@
   * [收集器与索引分词](index)
   * [常见解决方案](Recipes)
   * [词典和模型资源](resources)
-  * [词典格式和来源](resources2)
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
@@ -22,7 +21,7 @@
 ---
 * [Guice和Mynlp设置](system)
 * [日志](Logger)
-* [常见问题](faq)
+
 ---
 * [性能](performance)
 * [版本发布记录](changes)
