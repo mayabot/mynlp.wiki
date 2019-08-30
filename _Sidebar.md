@@ -1,5 +1,5 @@
 * [首页](Home)
-* 中文分词
+* Lexer
   * [核心概念](CoreConcept)
   * 分词器算法
     * [CORE分词](Core)
@@ -18,13 +18,12 @@
 ---
 * [文本分类 & fastText](classification)
 * [拼音转换](Pinyin)
-* [命令行工具](CLI)
 ---
-* [guice和mynlp设置](system)
+* [Guice和Mynlp设置](system)
 * [词典和模型资源](resources)
 * [日志](Logger)
-* [性能](performance)
----
-* [版本发布记录](changes)
 * [常见问题](faq)
+---
+* [性能](performance)
+* [版本发布记录](changes)
 * [如何贡献](HowToContribute)
