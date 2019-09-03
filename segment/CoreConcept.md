@@ -1,7 +1,5 @@
 # 核心概念
 
-> 写文档比写程序要复杂繁琐的多，所以这份文档在不断优化中，如果您觉得哪里看不懂或者编写错误，请协助一起完善！！！
-
 在涉及具体分词算法之前，mynlp先进行了接口抽象，主要目的是让分词逻辑组件化、插件化。
 
 ## 基础接口介绍
@@ -30,9 +28,3 @@ PipelineTokenizer本身并不关心分词算法和业务逻辑是什么，它把
 PipelineTokenizer由WordSplitAlgorithm、WordpathProcessor（多个）、WordTermCollector、BestPathAlgorithm组成。
 
 
-接口|描述
---- | ---
-WordSplitAlgorithm | 基础分词切分算法
-WordpathProcessor | 对已经确定的一条分词路径进行处理的逻辑
-BestPathAlgorithm | 从Wordnet中选择一条最优路径算法
-WordTermCollector | 结果收集器，从Wordnet和WordPath中提取分词结果。
