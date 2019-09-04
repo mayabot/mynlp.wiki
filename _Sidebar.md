@@ -24,6 +24,5 @@
 * [日志](Logger)
 
 ---
-* [性能](performance)
 * [版本发布记录](releases)
 * [如何贡献](HowToContribute)
