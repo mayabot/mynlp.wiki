@@ -26,7 +26,7 @@ Lexers.coreBuilder()
 ```java
 lexer.scan("文本")
 ```
-![LexerMethod](../images/lexer.png)
+![LexerMethod](images/lexer.png)
 
 
 Consumer:
