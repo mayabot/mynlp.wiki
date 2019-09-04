@@ -1,7 +1,13 @@
 ## 词性分析
 
-mynlp中词性分词使用的是感知机标注的方式。
+mynlp词性分词使用的是感知机标注。
 
+这样设计的优点在于：
+- 与核心词典解耦
+- 未登录词的词性
+- 功能相对独立
+
+底层调用了`PerceptronPosService`进行计算。
 ```java
  PerceptronPosService service = Mynlps.instanceOf(PerceptronPosService.class);
 
@@ -14,16 +20,30 @@ System.out.println(service.pos(Lists.newArrayList("中国 交响乐团 谭利华
 [ns, n, nr, p, ns, n, v]
 ```
 
-### 在分词器中集成
+### 安装使用
 
-默认在Core和Cws的构建器中提供了对词性分析的集成，开启即可获得词性功能。
+字Builder中调用`withPOS()`即可安装词性分析插件。
 
-### 训练
+### 和Hanlp的算法差别
+mynlp的感知机设定了快速解码的模式，也就是忽略词性前后的关联关系，词性只是和当前词，前后词的内容相关，
+而和前后词的词性无关。在这个假设的下，词性解码性能提高数十倍。
+
+感知机解码复杂度和label的数量有关，如果只是BMES4标签，使用viterbi解码，性能尚可。但是label标签
+数量超过50个时，计算复杂度陡然上升。
+
+测试下来，相同的语料下，采用快速解码，准确度性能几乎没有损失。
+
+
+### 内存需求
+运行时内存200M
+
+### 模型训练
 词性模型也是mynlp在语料库上训练所得，模型大小18M。
+
+资源文件mynlp-resource-pos.jar默认被mynlp-segment依赖，如果你的项目中不需要词性分析，可以排除此依赖。
 
 数据源是PKU和cncorpus库。
 准确率从PKU96%降低到93%是因为cncorpus里面人工标注的准确率有下降，也不是同一个时代的标注。
-基本可以使用，
 
 ```
 val model = POSPerceptronTrainer().train(File("data"), 100, 4)

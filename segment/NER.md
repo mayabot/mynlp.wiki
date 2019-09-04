@@ -3,10 +3,14 @@
 同样也是使用感知机实现。
 
 ```java
-PerceptronNerService nameService = Mynlps.instanceOf(PerceptronNerService.class);
+PerceptronNerService nameService = Mynlps.instanceOf(PerceptronNerService.class)
 ```
 
 PerceptronNerService的输入是分词结果和词性分析结构。
+
+### 安装
+
+`builder.withNer()`
 
 ### 模型训练
 
