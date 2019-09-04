@@ -1,24 +1,76 @@
 ## Core分词
 
-Core只是一个名字而已，实际上词典+二元语言模型+viterbi的一套成熟的分词算法。
+Core实际上词典+二元语言模型+viterbi的一套成熟的、高效、分词歧义的基础分词算法。
 
-
-`CoreTokenizerBuilder`是一个通用的构建器，它还组合了人名、词性、自定义词典、纠错、NER等一些常用的功能。
 
 ```java
-        MynlpTokenizer tokenizer = Tokenizers.coreTokenizerBuilder()
-                .setEnablePOS(false) //词性
-                .setEnablePersonName(true) //人名
-                .setEnableCorrection(true) //分词纠错
-                .setEnableCustomDictionary(true) //自定义词典
-                .setEnableNER(true).build(); //命名实体识别
+Lexers.core()
+```
+创建默认开启词性、人名识别的Lexer实例对象。
+
+
+
+```java
+Lexers.coreBuilder()
+        .withPersonName()
+        .withNer()
+        .withPos()
+        // ...
+         .build();
+```
+通过Builder配置自定义的分析器实例。
+
+
+### Lexer方法
+
+```java
+lexer.scan("文本")
+```
+![LexerMethod](../images/lexer.png)
+
+
+Consumer:
+```java
+lexer.scan("文本",(WordTerm word)->{
+        ...
+});
+```
+scan方法也可以传入对WordTerm的Consumer处理器。
+
+
+### 词典资源
+
+#### 格式
+
+**核心词典格式：**
+
+```text
+龙舟节赛 1
+龙舟赛 10
+龙舟队 9
 ```
 
-CoreTokenizerBuilder默认给你提供了这些选项，当然你还可以插入更多的WordpathProcessor业务逻辑。
+每行一个词和词频，**系统自带词典数量为22万+。**
 
+**二元模型：**
+```text
+一一列举
+	1 的
+	3 出来
+	5 了
+一一年初
+	1 我
+一丁点
+	1 痛苦 大 艰辛 力量 马虎 小 逆袭
+	2 分离
+	3 的
+	4 散开
+	12 儿
+一丁点儿
+	1 用途
+```
 
-### 词典规模
-二元模型词数量达20万+
-二元接续词配对数量485万+(Hanlp对应资源大概290万+)
+这个是一个压缩文本格式，TAB缩进表示和主词的搭配关系，比如"一一列举"和"出来"在语料中搭配次数为3。
+**系统自带的二元词典搭配数量为485万+**(Hanlp对应资源大概290万+)。
 
-词典是通过语料库训练出来的，和目前其他开源项目的词典库没有关联关系。
+和Hanlp、ansj不同的是，核心词典中不涉及词性，所以对语料格式的要求只要求分词切分即可。Mynlp的词典训练语料规模为7000万+的语料库

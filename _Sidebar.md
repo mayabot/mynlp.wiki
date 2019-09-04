@@ -1,21 +1,20 @@
 * [首页](Home)
 * [Lexer](lexer)
-  * [基础架构](lexer)
-  * 分词器算法
+  * [Lexer基础架构](lexer)
+  * 基础分词算法
     * [CORE分词](Core)
     * [感知机分词](CWS)
-    * [AtomSplitAlgorithm](AtomSplitAlgorithm)
+    * [原子分词](AtomSplitAlgorithm)
+  * [Wordnet & Path](wordnet)
   * [词性分析](POS)
-  * [词性标注集说明](词性说明表)
   * [人名识别](PersonName)
   * [NER命名实体识别](NER)
   * [自定义词典](CustomDict)
   * [分词纠错](correction)
   * [收集器与索引分词](index)
-  * [常见解决方案](Recipes)
+  * [常见解决方案&文章](Recipes)
   * [词典和模型资源](resources)
-  * 数据结构
-    * [Wordnet & Path](wordnet)
+  * [ElasticSearch插件](elasticsearch)
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
@@ -26,5 +25,5 @@
 
 ---
 * [性能](performance)
-* [版本发布记录](changes)
+* [版本发布记录](releases)
 * [如何贡献](HowToContribute)

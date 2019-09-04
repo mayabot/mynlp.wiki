@@ -6,22 +6,22 @@
 - 基础分词算法：
     - 核心词典 + 二元语言模型
     - 感知机分词
+    - 原子分词：
+            - 日期识别
+                - 包含各种常见日期描述
+            - 数字识别
+                - 整数
+                - 浮点数
+                - 负数
+                - 中文数字
+            - 英文单词
+            - 连接符号
+            - 数量词
 - 功能：
     - 自定义词典
     - 分词纠错
     - 词性分析
     - 子词二次切分
-    - 原子分词：
-        - 日期识别
-            - 包含各种常见日期描述
-        - 数字识别
-            - 整数
-            - 浮点数
-            - 负数
-            - 中文数字
-        - 英文单词
-        - 连接符号
-        - 数量词
     - 正则表达式
     - 人名识别
     - NER命名实体识别
@@ -79,7 +79,11 @@ PipelineLexer结构和计算过程非常简单，它统一了分词计算过程�
 步骤：
 1. 对输入的String，构建Wordnet
 2. 调用WordSplitAlgorithm填充Wordnet
-。。。
+3. 调用BestPathAlgorithm选择一个WordPath
+4. 按顺序调用WordpathProcessor处理WordPath
+5. WordTermCollector读取WordPath和Wordnet信息，输出分析结果
+
+![Pipeline](images/mynlp-pipeline.png)
 
 组件接口 | 描述
 --- | ---
@@ -87,6 +91,9 @@ WordSplitAlgorithm | 基础分词算法
 WordpathProcessor | 对已经确定的一条分词路径进行处理的逻辑
 BestPathAlgorithm | 从Wordnet中选择一条最优路径算法
 WordTermCollector | 结果收集器，从Wordnet和WordPath中提取分词结果。
+
+*[Wordnet和WordPath数据结构](wordnet)*
+
 
 
 ## LexerReader
