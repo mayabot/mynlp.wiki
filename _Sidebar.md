@@ -22,6 +22,7 @@
 ---
 * [Guice和Mynlp设置](system)
 * [日志](Logger)
+* [资源加载器](loader)
 
 ---
 * [版本发布记录](releases)
