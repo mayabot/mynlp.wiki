@@ -12,9 +12,9 @@
   * [自定义词典](CustomDict)
   * [分词纠错](correction)
   * [收集器与索引分词](index)
-  * [常见解决方案&文章](Recipes)
   * [词典和模型资源](resources)
   * [ElasticSearch插件](elasticsearch)
+  * [自定义分词粒度](自定义分词粒度)
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
