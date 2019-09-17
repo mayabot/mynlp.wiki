@@ -9,7 +9,7 @@
 
 ES版本 | MYNLP版本 | 大小 | 下载地址
 --|--|--|--
-6.x|3.0.0|36.7M|[下载](http://mayaasserts.oss-cn-shanghai.aliyuncs.com/mynlp/mynlp-elasticsearch6-3.0.1.zip)
+6.x|3.0.1|36.7M|[下载](http://mayaasserts.oss-cn-shanghai.aliyuncs.com/mynlp/mynlp-elasticsearch6-3.0.1.zip)
 7.x|3.0.0|38M|暂未开放
 
 ## 安装与配置
