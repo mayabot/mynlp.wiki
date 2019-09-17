@@ -15,27 +15,27 @@ ES版本 | MYNLP版本 | 大小 | 下载地址
 ## 安装与配置
 
 下载对应大版本号的插件zip文件，解压后放到Es的plugins文件夹下
-```txt
-|__plugins
-|____mynlp-elasticsearch6-3.0.1
-| |____guava-19.0.jar
-| |____kotlin-stdlib-common-1.3.50.jar
-| |____kotlin-stdlib-jdk8-1.3.50.jar
-| |____mynlp-elasticsearch6-3.0.1-SNAPSHOT.jar
-| |____mynlp-perceptron-3.0.1-SNAPSHOT.jar
-| |____kotlin-stdlib-1.3.50.jar
-| |____mynlp-lucene-3.0.1-SNAPSHOT.jar
-| |____guice-4.1.0-no_aop.jar
-| |____annotations-13.0.jar
-| |____kotlin-stdlib-jdk7-1.3.50.jar
-| |____mynlp-resource-coredict-1.0.0.jar
-| |____mynlp-segment-3.0.1-SNAPSHOT.jar
-| |____mynlp-core-3.0.1-SNAPSHOT.jar
-| |____mynlp-resource-ner-1.0.0.jar
-| |____jsr305-3.0.2.jar
-| |____plugin-descriptor.properties
-| |____javax.inject-1.jar
-| |____plugin-security.policy
+```tree
+└── plugins
+    └── mynlp-elasticsearch6-3.0.1
+        ├── annotations-13.0.jar
+        ├── guava-19.0.jar
+        ├── guice-4.1.0-no_aop.jar
+        ├── javax.inject-1.jar
+        ├── jsr305-3.0.2.jar
+        ├── kotlin-stdlib-1.3.50.jar
+        ├── kotlin-stdlib-common-1.3.50.jar
+        ├── kotlin-stdlib-jdk7-1.3.50.jar
+        ├── kotlin-stdlib-jdk8-1.3.50.jar
+        ├── mynlp-core-3.0.1-SNAPSHOT.jar
+        ├── mynlp-elasticsearch6-3.0.1-SNAPSHOT.jar
+        ├── mynlp-lucene-3.0.1-SNAPSHOT.jar
+        ├── mynlp-perceptron-3.0.1-SNAPSHOT.jar
+        ├── mynlp-resource-coredict-1.0.0.jar
+        ├── mynlp-resource-ner-1.0.0.jar
+        ├── mynlp-segment-3.0.1-SNAPSHOT.jar
+        ├── plugin-descriptor.properties
+        └── plugin-security.policy
 ```
 
 **修改`plugin-descriptor.properties`文件中的版本号**
