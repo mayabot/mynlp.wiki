@@ -15,6 +15,7 @@
   * [词典和模型资源](resources)
   * [自定义分词粒度](自定义分词粒度)
 * [ElasticSearch插件](elasticsearch)
+* [制作FAT JAR](https://github.com/mayabot/mynlp-package)
 ---
 * [感知机](perceptron)
 * [文本分类 & fastText](classification)
