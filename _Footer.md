@@ -1,1 +1,1 @@
-Mynlp@2019  微信`jimichan`
+Mynlp@2019
