@@ -36,7 +36,7 @@ fuzzy | 模糊拼音归一化
 默认的拼音词典总归是不全面的或存在错误，你可以指定自己的拼音扩展。
 ```java
         Mynlps.install(builder -> {
-            builder.set(PinyinDictionary.pinyinExtDicSetting, "pinyin.txt");
+            builder.set(PinyiService.pinyinExtDicSetting, "pinyin.txt");
         });
 ```
 资源文件pinyin.txt的存储位置，参见[资源文件加载](resources)。一般你可以放在${dataDir}下面的
